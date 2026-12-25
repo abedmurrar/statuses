@@ -1,8 +1,10 @@
+'use strict'
 
-var assert = require('assert')
-var http = require('http')
+const { describe, it } = require('node:test')
+const assert = require('node:assert')
+const http = require('node:http')
 
-var status = require('..')
+const status = require('..')
 
 describe('status', function () {
   describe('arguments', function () {
@@ -83,7 +85,7 @@ describe('status', function () {
 
   describe('.codes', function () {
     it('should include codes from Node.js', function () {
-      Object.keys(http.STATUS_CODES).forEach(function forEachCode (code) {
+      Object.keys(http.STATUS_CODES).forEach(function forEachCode(code) {
         assert.notStrictEqual(status.codes.indexOf(Number(code)), -1, 'contains ' + code)
       })
     })
@@ -106,7 +108,7 @@ describe('status', function () {
     })
 
     it('should include codes from Node.js', function () {
-      Object.keys(http.STATUS_CODES).forEach(function forEachCode (code) {
+      Object.keys(http.STATUS_CODES).forEach(function forEachCode(code) {
         assert.ok(status.message[code], 'contains ' + code)
       })
     })

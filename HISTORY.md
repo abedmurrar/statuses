@@ -1,3 +1,25 @@
+2.0.3-fork.0 / unreleased
+=========================
+
+  * Fork of statuses 2.0.2 at abedmurrar/statuses, with the same behaviour
+    and the same `codes.json`
+    (jshttp/statuses, by Douglas Christopher Wilson, Jonathan Ong and
+    contributors, MIT License)
+  * Strict TypeScript in `src/index.ts`, compiled to CommonJS, with
+    hand-written `index.d.ts` in the shape of `@types/statuses` 2.0
+  * `import` sees the same names as in 2.0.2 (only `default`, no
+    `__esModule`)
+  * Requires Node.js 22 or newer
+  * No `var`: `const` and `let` (Biome's `noVar` rule)
+  * Tests on `node:test`, plus a differential test against statuses 2.0.2
+    on random values, every known code and message, the maps and the names
+    `import` lists
+  * Upstream's `build` script (merging the code lists into `codes.json`) is
+    now `build-codes`; `build` compiles the TypeScript
+  * CI: Node.js 22, 24 and 26 on Linux and Windows, 100% coverage,
+    benchmark. Upstream's CodeQL, dependency review, Scorecard and
+    Dependabot setup is removed (it needs upstream's configuration)
+
 2.0.2 / 2025-06-06
 ==================
 
