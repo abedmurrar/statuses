@@ -23,3 +23,6 @@ package-lock.json
 # Coveralls
 .nyc_output
 coverage
+
+# compiled from src/index.ts
+/index.js
